@@ -127,7 +127,7 @@ npm install
 
 ### 2. 开发模式
 ```bash
-npm run dev
+npm run dev:clean
 ```
 
 打开 [http://localhost:3000](http://localhost:3000) 查看结果。
