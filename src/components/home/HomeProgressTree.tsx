@@ -162,10 +162,13 @@ export function HomeProgressTree() {
                                         d={stroke.d}
                                         stroke="white"
                                         strokeWidth={stroke.width}
-                                        strokeLinecap="round"
+                                        strokeLinecap="butt"
                                         fill="none"
-                                        initial={{ pathLength: 0 }}
-                                        animate={{ pathLength: progressByTheme[branch.id].progress }}
+                                        initial={{ pathLength: 0, opacity: 0 }}
+                                        animate={{
+                                            pathLength: progressByTheme[branch.id].progress,
+                                            opacity: progressByTheme[branch.id].progress > 0 ? 1 : 0,
+                                        }}
                                         transition={{ duration: 1.05 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                                     />
                                 ))}
@@ -198,8 +201,11 @@ export function HomeProgressTree() {
                                     cy={branch.endpoint.y}
                                     r={branch.endpointRadius}
                                     fill="white"
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: progressByTheme[branch.id].progress > 0 ? progressByTheme[branch.id].progress : 0 }}
+                                    initial={{ scale: 0, opacity: 0 }}
+                                    animate={{
+                                        scale: progressByTheme[branch.id].progress > 0 ? progressByTheme[branch.id].progress : 0,
+                                        opacity: progressByTheme[branch.id].progress > 0 ? 1 : 0,
+                                    }}
                                     transition={{ duration: 0.8 }}
                                 />
                                 <motion.circle
@@ -207,8 +213,11 @@ export function HomeProgressTree() {
                                     cy="384"
                                     r={54}
                                     fill="white"
-                                    initial={{ scale: 0.3 }}
-                                    animate={{ scale: progressByTheme[branch.id].progress > 0 ? 1 : 0.3 }}
+                                    initial={{ scale: 0, opacity: 0 }}
+                                    animate={{
+                                        scale: progressByTheme[branch.id].progress > 0 ? 1 : 0,
+                                        opacity: progressByTheme[branch.id].progress > 0 ? 1 : 0,
+                                    }}
                                     transition={{ duration: 0.6 }}
                                 />
                             </mask>
@@ -285,25 +294,18 @@ export function HomeProgressTree() {
                                 d={branch.guidePath}
                                 stroke={`url(#${gradientId})`}
                                 strokeWidth={10}
-                                strokeLinecap="round"
+                                strokeLinecap="butt"
                                 fill="none"
-                                initial={{ pathLength: 0 }}
-                                animate={{ pathLength: progressInfo.progress }}
+                                initial={{ pathLength: 0, opacity: 0 }}
+                                animate={{
+                                    pathLength: progressInfo.progress,
+                                    opacity: progressInfo.progress > 0 ? 1 : 0,
+                                }}
                                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                                 style={{ filter: `drop-shadow(0 0 10px ${visual.glowRgba})` }}
                             />
 
-                            <motion.circle
-                                cx={branch.endpoint.x}
-                                cy={branch.endpoint.y}
-                                r={isComplete ? 15 : 10}
-                                fill={isComplete ? visual.accent : '#767676'}
-                                animate={{
-                                    scale: isComplete ? [1, 1.16, 1] : 1,
-                                    opacity: progressInfo.progress > 0 ? 1 : 0.5,
-                                }}
-                                transition={{ duration: 1.2, repeat: isComplete ? Infinity : 0 }}
-                            />
+
 
                             <text
                                 x={labelX}
