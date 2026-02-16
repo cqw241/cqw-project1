@@ -1,0 +1,93 @@
+图片不能喧宾夺主，必须服务于氛围。
+
+将图片加在以下两个位置：
+
+1. 首屏背景 (Hero Section Background) —— 核心位置
+
+形式：全屏背景图，但必须做“去色处理”或“压暗处理”。
+
+作用：用户打开页面第一眼，看到的不仅是文字“历史定性”，背后隐约浮现的建筑轮廓或文物特写（如南越王宫的残垣断壁、白天鹅的庭院），能瞬间拉满沉浸感。
+
+技术处理：前端需要加一层黑色蒙版（Overlay，透明度 60%-80%），确保上面的白色大标题清晰可见。
+
+2. 证据卡片背景 —— 次要位置
+
+形式：在“历史证据”的卡片中，作为半透明的纹理背景，或者卡片右侧的装饰性插图。
+
+作用：打破纯文字的枯燥，让“证据”具象化（例如：讲到“一口通商”，卡片背景可以是古画中的十三行商馆）。
+
+
+
+图片资源占位与目录结构规范
+
+1. 目录结构 
+请在 public 目录下新建 assets/images 文件夹，并按主题建立子文件夹。目前不需要真实图片，请先用空文件或占位图填充。
+
+{
+    /public
+  /assets
+    /images
+      /hero_backgrounds      (存放首屏大图)
+         ├── maritime_hero.jpg
+         ├── red_hero.jpg
+         ├── lingnan_hero.jpg
+         └── innovation_hero.jpg
+      /evidence_textures     (存放证据卡片的纹理图)
+      /placeholders          (存放默认占位图)
+         └── fallback_bg.png
+}
+2. 代码实现规范
+
+在开发 HeroSection 组件时，请预留 backgroundImage 属性。如果图片未加载或不存在，请使用对应主题的纯色渐变作为回退方案 (Fallback)。
+
+React/Next.js 示例代码参考：
+
+code
+Jsx
+download
+content_copy
+expand_less
+// components/HeroSection.jsx
+
+const themeColors = {
+  maritime: "from-[#051E3E] to-black", // 海丝蓝渐变
+  innovation: "from-[#1A1E23] to-black", // 科技灰渐变
+  // ...其他主题
+};
+
+export default function HeroSection({ theme, title, imageUrl }) {
+  return (
+    <div className="relative h-screen w-full overflow-hidden">
+      {/* 1. 图片层：预留位置 */}
+      {imageUrl ? (
+        <div 
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+        />
+      ) : (
+        /* 2. 空位占位：在没图的时候显示一个灰盒子，方便我后期检查 */
+        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center opacity-30">
+          <span className="text-white border border-dashed border-white p-4">
+            [待插入: {theme} 主题背景图]
+          </span>
+        </div>
+      )}
+
+      {/* 3. 蒙版层：保证文字可读性 (关键！) */}
+      <div className={`absolute inset-0 bg-gradient-to-b ${themeColors[theme]} opacity-80`} />
+
+      {/* 4. 内容层 */}
+      <div className="relative z-10 flex flex-col justify-center h-full px-10">
+        <h1 className="text-6xl font-serif text-white font-bold tracking-widest">
+          {title}
+        </h1>
+      </div>
+    </div>
+  );
+}
+
+
+
+“蒙版（Overlay）一定要写死在代码里，我不希望将来换张图还要调字色。”
+
+“没图的时候，弄个虚线框或者丑一点的颜色提醒我填图，别直接留白。”

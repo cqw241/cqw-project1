@@ -1,0 +1,619 @@
+广州创新文化主题
+[
+  {
+    "id": "white_swan_hotel",
+    "name": "白天鹅宾馆",
+    "theme": "Innovation",
+    "location": {
+      "address": "荔湾区沙面南街1号",
+      "transport": "黄沙站（1/6号线）"
+    },
+    "historical_significance": "中国改革开放初期外资引入的“制度破冰”象征，打破了当时高档酒店仅接待国宾的体制壁垒。",
+    "supporting_details": [
+      "1983年开业，中国第一家中外合作五星级酒店，由霍英东与广东省政府合作投资。",
+      "国内首家对普通市民开放的五星级酒店，打破了阶层限制。",
+      "1984年邓小平在此登临28层眺望，以此举动肯定改革开放成果。"
+    ],
+    "connections": [
+      {
+        "target_id": "shamian_island",
+        "target_name": "沙面岛",
+        "relation_type": "Context",
+        "description": "白天鹅选址于旧租界沙面，标志着这片土地从“殖民特权”向“自主开放”的历史性反转。"
+      },
+      {
+        "target_id": "development_zone_statue",
+        "target_name": "开发区“开拓者”雕像",
+        "relation_type": "Evolution",
+        "description": "从服务业的单点突破（宾馆），走向全产业的制度创新（经济技术开发区）。"
+      }
+    ]
+  },
+  {
+    "id": "development_zone_statue",
+    "name": "开发区“开拓者”雕像",
+    "theme": "Innovation",
+    "location": {
+      "address": "黄埔区开发大道与志诚大道交叉口",
+      "transport": "地铁5/6号线转公交"
+    },
+    "historical_significance": "“广州模式”的精神图腾，象征着广州从商贸城市向“产业与科技双轨创新”城市的关键转型。",
+    "supporting_details": [
+      "位于1984年首批国家级经开区，见证了广州早期的产业腾飞。",
+      "雕像造型为工人托举科技分子结构，直观体现了“劳动+科技”的时代价值观。"
+    ],
+    "connections": [
+      {
+        "target_id": "tianhe_cbd",
+        "target_name": "天河CBD双子塔",
+        "relation_type": "Evolution",
+        "description": "城市发展重心由“工业开发区”模式向“现代金融服务业”模式（CBD）跃迁。"
+      }
+    ]
+  },
+  {
+    "id": "tianhe_cbd",
+    "name": "天河CBD双子塔",
+    "theme": "Innovation",
+    "location": {
+      "address": "天河区珠江新城",
+      "transport": "珠江新城站"
+    },
+    "historical_significance": "构筑了“垂直城市”的现代典范，标志着广州城市格局从传统中轴线向现代化新中轴线的彻底确立。",
+    "supporting_details": [
+      "西塔与东塔分别于2010年和2016年建成，是中国超高层建筑技术的集大成者。",
+      "集聚金融总部，是广州融入全球资本网络的物理载体。"
+    ],
+    "connections": [
+      {
+        "target_id": "beijing_road",
+        "target_name": "北京路步行街",
+        "relation_type": "Contrast",
+        "description": "跨越两千年的对话：一边是唐代至今未变的传统中轴线，一边是代表未来的新中轴线。"
+      },
+      {
+        "target_id": "canton_tower",
+        "target_name": "广州塔",
+        "relation_type": "Dialogue",
+        "description": "珠江两岸的“双子星”与“小蛮腰”隔江相望，共同构成了现代广州的天际线叙事。"
+      }
+    ]
+  },
+  {
+    "id": "yongqing_fang",
+    "name": "永庆坊",
+    "theme": "Innovation",
+    "location": {
+      "address": "荔湾区恩龙路99号",
+      "transport": "黄沙站"
+    },
+    "historical_significance": "中国旧城改造观念的转折点，提供了区别于“大拆大建”的“微改造”样本，实现了历史街区的活态传承。",
+    "supporting_details": [
+      "2016年启动微改造，强调“绣花功夫”，保留了最完整的骑楼建筑群。",
+      "融合了粤剧博物馆与现代文创，证明了传统文化可以具有现代商业价值。"
+    ],
+    "connections": [
+      {
+        "target_id": "white_swan_hotel",
+        "target_name": "白天鹅宾馆",
+        "relation_type": "Proximity",
+        "description": "两者皆位于荔湾老城，分别代表了80年代的新建地标与21世纪的旧改标杆。"
+      },
+      {
+        "target_id": "guangzhou_university_city",
+        "target_name": "广州大学城",
+        "relation_type": "Contrast",
+        "description": "城市更新的一体两面：永庆坊是在旧肌理中“绣花”，大学城是在新土地上“造城”。"
+      }
+    ]
+  },
+  {
+    "id": "guangzhou_university_city",
+    "name": "广州大学城",
+    "theme": "Innovation",
+    "location": {
+      "address": "番禺区小谷围岛",
+      "transport": "大学城北/南站"
+    },
+    "historical_significance": "粤港澳大湾区的“智核”，打破了高校围墙，通过资源共享模式推动了区域高等教育的爆发式增长。",
+    "supporting_details": [
+      "2004年建成，集聚12所高校，首创教学资源跨校共享模式。",
+      "不仅是教育园区，更是保留了南汉古迹与岭南水乡的“文化-生态-科技”复合体。"
+    ],
+    "connections": [
+      {
+        "target_id": "development_zone_statue",
+        "target_name": "开发区“开拓者”雕像",
+        "relation_type": "Outcome",
+        "description": "早期开发区对人才的渴求，最终导向了大学城这一人才培养基地的诞生。"
+      }
+    ]
+  }
+]
+
+
+
+广州海上丝绸之路主题 (Maritime Silk Road)：核心叙事： 从“官方祭祀”到“一口通商”，再到“现代港口”，见证广州作为两千年不衰商都的海洋基因。
+[
+  {
+    "id": "nanyue_king_palace",
+    "name": "西汉南越王宫博物馆",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "越秀区中山四路316号",
+      "transport": "公园前站（1/2号线）"
+    },
+    "historical_significance": "广州作为“海上丝绸之路”发祥地的最早实物见证，证明了早在秦汉时期岭南便已存在跨洋的全球性贸易网络。",
+    "supporting_details": [
+      "出土了波斯银盒、非洲象牙、红海乳香等大量舶来品，时间早于许多官方史书的记载。",
+      "它是南越国的权力中心，赵佗的“和辑百越”政策为早期的海洋贸易提供了稳定的政治基础。"
+    ],
+    "connections": [
+      {
+        "target_id": "nanhai_god_temple",
+        "target_name": "南海神庙",
+        "relation_type": "Evolution",
+        "description": "从王权的宫廷消费（王宫舶来品）演变为国家级的官方祭祀体系（神庙祭海），标志着海洋贸易的制度化。"
+      }
+    ]
+  },
+  {
+    "id": "nanhai_god_temple",
+    "name": "南海神庙",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "黄埔区庙头村",
+      "transport": "地铁13号线南海神庙站"
+    },
+    "historical_significance": "中国古代海上丝绸之路的“官方认证”标识，是中国四大海神庙中唯一完整保存的官方祭海场所。",
+    "supporting_details": [
+      "始建于隋文帝时期（594年），历代皇帝遣使祭祀，见证了国家对海洋贸易的重视。",
+      "被称为“南方碑林”，碑刻记录了古代“夷舶往来”的盛况，是研究古代海路交通的石刻档案。"
+    ],
+    "connections": [
+      {
+        "target_id": "huaisheng_mosque",
+        "target_name": "怀圣寺（光塔）",
+        "relation_type": "Contrast",
+        "description": "精神信仰的双重奏：一边是本土官方的海神祭祀，一边是外来商贾的伊斯兰信仰，共同构建了包容的贸易环境。"
+      },
+      {
+        "target_id": "guangzhou_maritime_museum",
+        "target_name": "广州海事博物馆",
+        "relation_type": "Context",
+        "description": "位于神庙旁，用现代博物馆叙事补充了神庙遗址的历史细节。"
+      }
+    ]
+  },
+  {
+    "id": "huaisheng_mosque",
+    "name": "怀圣寺（光塔）",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "越秀区光塔路56号",
+      "transport": "西门口站（1号线）"
+    },
+    "historical_significance": "唐宋时期“蕃坊”（外国人居住区）的核心地标，其光塔曾是珠江航道上指引商船的重要灯塔，象征着伊斯兰文明与中华文明的和平交汇。",
+    "supporting_details": [
+      "唐代阿拉伯商人所建，是中国伊斯兰教最早创建的四大清真寺之一。",
+      "独特的圆筒形光塔（邦克塔）兼具宗教召唤与航海导航功能，是古代珠江的“灯塔”。"
+    ],
+    "connections": [
+      {
+        "target_id": "six_banyan_temple",
+        "target_name": "六榕寺花塔",
+        "relation_type": "Similarity",
+        "description": "两大古塔遥相呼应，同为古代广州水路入城的城市地标与航标。"
+      },
+      {
+        "target_id": "muslim_sages_tomb",
+        "target_name": "先贤清真寺",
+        "relation_type": "Context",
+        "description": "从怀圣寺的“生者礼拜”到先贤墓的“死者安息”，完整展现了唐宋蕃客在广州的生命轨迹。"
+      }
+    ]
+  },
+  {
+    "id": "huangpu_ancient_port",
+    "name": "黄埔古港",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "海珠区黄埔村",
+      "transport": "地铁8号线万胜围站转公交"
+    },
+    "historical_significance": "清代“一口通商”政策下的咽喉要地，是西方商船（如哥德堡号）进入中国的终点站与必经关卡。",
+    "supporting_details": [
+      "清政府指定外国商船唯一停泊港，所有货物在此换乘小船进入十三行。",
+      "见证了粤海关挂号口的设立，是清代外贸监管体系运作的第一现场。"
+    ],
+    "connections": [
+      {
+        "target_id": "thirteen_hongs_museum",
+        "target_name": "十三行博物馆",
+        "relation_type": "Causality",
+        "description": "产业链的上下游：黄埔古港是物流集散地（停泊/卸货），十三行是资本与交易中心（谈判/签约）。"
+      },
+      {
+        "target_id": "nansha_cruise_port",
+        "target_name": "南沙国际邮轮母港",
+        "relation_type": "Echo",
+        "description": "古今港口的对话：从古代的帆船停泊地，演变为现代的大型国际邮轮母港，延续了广州的门户地位。"
+      }
+    ]
+  },
+  {
+    "id": "thirteen_hongs_museum",
+    "name": "十三行博物馆",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "荔湾区文化公园内",
+      "transport": "文化公园站（6号线）"
+    },
+    "historical_significance": "清王朝“天子南库”的缩影，展示了十三行作为当时中国唯一对外贸易窗口的垄断地位与辉煌。",
+    "supporting_details": [
+      "建立在十三行商馆区遗址上，复原了“一口通商”时期中西贸易的盛景。",
+      "不仅是商业中心，更是清代中西文化、法律、生活方式发生剧烈碰撞的前沿阵地。"
+    ],
+    "connections": [
+      {
+        "target_id": "shamian_island",
+        "target_name": "沙面岛",
+        "relation_type": "Transformation",
+        "description": "历史的转折：鸦片战争后，十三行体制崩溃，贸易中心被迫转移至旁边的英法租界（沙面），标志着从主动开放走向被动开放。"
+      }
+    ]
+  },
+  {
+    "id": "shamian_island",
+    "name": "沙面岛",
+    "theme": "Maritime Silk Road",
+    "location": {
+      "address": "荔湾区沙面大街",
+      "transport": "黄沙站（1/6号线）"
+    },
+    "historical_significance": "中国近代贸易转型的“活化石”，见证了广州从传统商行贸易向现代殖民洋行经济的痛苦蜕变。",
+    "supporting_details": [
+      "原为珠江沙洲，1859年后被挖掘成人工岛设立英法租界。",
+      "岛上保留了汇丰银行、太古洋行等150多座欧式建筑，是近代金融与外交权力的实体空间。"
+    ],
+    "connections": [
+      {
+        "target_id": "white_swan_hotel",
+        "target_name": "白天鹅宾馆",
+        "relation_type": "Redemption",
+        "description": "从租界禁地到改革开放后由中国人建立的五星级宾馆，象征着历史主权的回归与新一轮的自主开放。"
+      }
+    ]
+  }
+]
+
+
+广州岭南文化路线：这份数据聚焦于**“岭南文化的根与魂”**，通过建筑、园林、艺术三个维度，勾勒出广州从皇权中心、宗族社会到近代艺术发源地的完整文化图谱。
+[
+  {
+    "id": "nanyue_king_palace",
+    "name": "南越王博物院（王宫展区）",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "越秀区中山四路316号",
+      "transport": "公园前站（1/2号线）"
+    },
+    "historical_significance": "广州城市原点的实证，其曲流石渠是发现年代最早的中国宫苑实例，确立了广州作为岭南政治文化中心的地位。",
+    "supporting_details": [
+      [cite_start]"位于北京路步行街旁，层叠了从秦汉到民国的历代遗迹，是广州两千多年城市中心未移的铁证 [cite: 349]。",
+      [cite_start]"发现的大型宫殿基址和人工园林水系，印证了南越国效仿中原王朝营建制度的史实 [cite: 351]。"
+    ],
+    "connections": [
+      {
+        "target_id": "five_immortals_temple",
+        "target_name": "五仙观",
+        "relation_type": "Contrast",
+        "description": "城市起源的双重叙事：一个是考古发掘出的政治实体（王宫），一个是民间传说中的精神源头（五羊传说）。"
+      }
+    ]
+  },
+  {
+    "id": "five_immortals_temple",
+    "name": "五仙观",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "越秀区惠福西路233号",
+      "transport": "公园前站（1/2号线）"
+    },
+    "historical_significance": "广州“羊城”别称的传说源头，被誉为“岭南第一楼”的钟楼见证了明代官方对城市精神图腾的确立。",
+    "supporting_details": [
+      [cite_start]"供奉传说中骑羊降临的五位仙人，保留有明代“仙人拇迹”石雕，是广州的“神话原点” [cite: 356, 358]。",
+      [cite_start]"现存的岭南第一楼悬挂明代青铜大钟，曾具有发布标准时间与防火警示的城市管理功能 [cite: 358]。"
+    ],
+    "connections": [
+      {
+        "target_id": "chen_clan_ancestral_hall",
+        "target_name": "陈家祠",
+        "relation_type": "Evolution",
+        "description": "从“神权”到“族权”：五仙观代表城市的守护神信仰，陈家祠则代表岭南宗族社会的巅峰形态。"
+      }
+    ]
+  },
+  {
+    "id": "chen_clan_ancestral_hall",
+    "name": "陈家祠（陈氏书院）",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "荔湾区中山七路恩龙里34号",
+      "transport": "陈家祠站（1号线）"
+    },
+    "historical_significance": "岭南宗祠建筑艺术的巅峰之作，集“三雕二塑一铸”工艺大成，是清代广东宗族社会运作与审美趣味的最高体现。",
+    "supporting_details": [
+      [cite_start]"由广东72县陈姓族人集资兴建，功能上兼具祭祖与为子弟备考科举的“书院”性质 [cite: 365]。",
+      [cite_start]"被誉为“岭南建筑艺术明珠”，其装饰工艺（木雕、砖雕、灰塑等）铺满所有视线可及之处，极尽奢华 [cite: 363]。"
+    ],
+    "connections": [
+      {
+        "target_id": "yuyin_shan_fang",
+        "target_name": "余荫山房",
+        "relation_type": "Contrast",
+        "description": "建筑尺度的极致对比：陈家祠展现的是宏大的宗族公共空间，余荫山房则展示了私密精致的文人私家园林。"
+      },
+      {
+        "target_id": "guangzhou_enamel_factory",
+        "target_name": "广州珐琅厂",
+        "relation_type": "DeepDive",
+        "description": "工艺探源：在陈家祠惊叹于成品的精美后，去珐琅厂亲眼见证这些非遗技艺是如何被制作出来的。"
+      }
+    ]
+  },
+  {
+    "id": "yuyin_shan_fang",
+    "name": "余荫山房",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "番禺区南村镇",
+      "transport": "地铁7号线板桥站转公交"
+    },
+    "historical_significance": "岭南古典园林“缩龙成寸”技法的代表作，展现了清代岭南士大夫“结庐人境”的隐逸文化与审美追求。",
+    "supporting_details": [
+      [cite_start]"清代广东四大名园之一，由辞官举人邬彬耗时3年建成，以小巧玲珑著称 [cite: 384, 385]。",
+      [cite_start]"通过回廊、花窗将亭台楼阁与自然景观紧密结合，在极有限的空间内营造出无尽的景深 [cite: 383]。"
+    ],
+    "connections": [
+      {
+        "target_id": "ten_fragrances_garden",
+        "target_name": "十香园",
+        "relation_type": "Context",
+        "description": "文人精神的延续：从士大夫的休闲园林（余荫山房），走向孕育了革新画派的艺术家园林（十香园）。"
+      }
+    ]
+  },
+  {
+    "id": "ten_fragrances_garden",
+    "name": "十香园",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "海珠区怀德大街3号",
+      "transport": "江南西站（2号线）"
+    },
+    "historical_significance": "岭南画派的摇篮，居巢、居廉在此创立“撞水撞粉法”，开启了中国近代绘画从传统向现代转型的先声。",
+    "supporting_details": [
+      [cite_start]"因园内种植十种香花而得名，是晚清广东著名的写生与授徒场所 [cite: 406]。",
+      [cite_start]"培养了高剑父、陈树人等岭南画派创始人，直接影响了中国近代美术革命的方向 [cite: 407]。"
+    ],
+    "connections": [
+      {
+        "target_id": "cantonese_opera_museum",
+        "target_name": "粤剧艺术博物馆",
+        "relation_type": "Similarity",
+        "description": "岭南文艺双璧：十香园孕育了“岭南画派”，粤剧博物馆则传承了“南国红豆”，共同构成了岭南艺术的灵魂。"
+      }
+    ]
+  },
+  {
+    "id": "cantonese_opera_museum",
+    "name": "粤剧艺术博物馆",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "荔湾区恩宁路127号",
+      "transport": "长寿路站（1号线）"
+    },
+    "historical_significance": "非物质文化遗产“粤剧”的现代守护殿堂，以园林式建筑重现了“红船时代”的梨园风采。",
+    "supporting_details": [
+      [cite_start]"位于昔日名伶聚集的西关恩宁路，建筑获“鲁班奖”，是传统岭南园林与现代博物馆功能的完美结合 [cite: 391, 392]。",
+      [cite_start]"不仅展示戏服道具，更通过日演出的折子戏，实现了非遗的“活态传承” [cite: 390]。"
+    ],
+    "connections": [
+      {
+        "target_id": "lychee_bay",
+        "target_name": "荔枝湾涌",
+        "relation_type": "Context",
+        "description": "环境共生：博物馆坐落于荔枝湾涌畔，还原了旧时“画舫游河、水上听曲”的岭南水乡生活场景。"
+      }
+    ]
+  },
+  {
+    "id": "shawan_ancient_town",
+    "name": "沙湾古镇",
+    "theme": "Lingnan Culture",
+    "location": {
+      "address": "番禺区沙湾大巷涌路",
+      "transport": "市桥站（3号线）转公交"
+    },
+    "historical_significance": "珠江三角洲宗族文化与民间艺术的活化石，也是著名广东音乐（粤乐）的发源地。",
+    "supporting_details": [
+      [cite_start]"800年历史，保留了完整的宗祠、镬耳屋建筑群，展现了“耕读传家”的宗族社会结构 [cite: 412, 413]。",
+      [cite_start]"“何氏三杰”在此创作了《赛龙夺锦》等经典名曲，确立了广东音乐在中国近现代音乐史上的地位 [cite: 413]。"
+    ],
+    "connections": [
+      {
+        "target_id": "chen_clan_ancestral_hall",
+        "target_name": "陈家祠",
+        "relation_type": "Expansion",
+        "description": "从点到面：陈家祠是宗族建筑的极致单体，沙湾古镇则展示了一个完整的宗族社会生活聚落。"
+      }
+    ]
+  }
+]
+
+
+
+广州红色旅游路线 JSON 数据：这份数据以 “近代革命策源地” 为核心叙事，贯穿了从自发抗争（三元里）、民主革命（黄花岗/中山堂）到国共合作与决裂（三大/农讲所/黄埔/起义）的完整波澜壮阔的历史进程
+[
+  {
+    "id": "sanyuanli_memorial",
+    "name": "三元里人民抗英斗争纪念馆",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "白云区广园中路34号",
+      "transport": "三元里站（2号线）"
+    },
+    "historical_significance": "中国近代史上中国人民第一次自发的大规模反抗外国侵略斗争的见证地，标志着中国民众民族意识的觉醒。",
+    "supporting_details": [
+      "1841年，面对英军暴行，103乡民众在“三星旗”下集结，利用诱敌深入战术击退英军。",
+      "打破了英军“不可战胜”的神话，展示了民众武装（团练）在近代反侵略战争中的巨大潜力。"
+    ],
+    "connections": [
+      {
+        "target_id": "huanghuagang_park",
+        "target_name": "黄花岗七十二烈士墓园",
+        "relation_type": "Evolution",
+        "description": "从自发反抗到自觉革命：三元里是农民的朴素排外，黄花岗则是革命党人为了明确政治理想（共和）的壮烈牺牲。"
+      }
+    ]
+  },
+  {
+    "id": "huanghuagang_park",
+    "name": "黄花岗七十二烈士墓园",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "越秀区先烈中路79号",
+      "transport": "黄花岗站（6号线）"
+    },
+    "historical_significance": "辛亥革命前夜最惨烈、最悲壮的一役，被孙中山评价为“惊天地，泣鬼神”，直接为武昌起义的成功积蓄了精神力量。",
+    "supporting_details": [
+      "1911年“三·二九”起义失败后，潘达微冒死收殓烈士遗骸葬于此。",
+      "墓园是海内外华人共同捐资修建的，象征着全球华侨对中国民主革命的巨大支持。"
+    ],
+    "connections": [
+      {
+        "target_id": "sun_yat_sen_memorial_hall",
+        "target_name": "中山纪念堂",
+        "relation_type": "Tribute",
+        "description": "精神领袖与牺牲者：纪念堂是为了纪念领导者孙中山，而黄花岗则是为了纪念追随他的先行者。"
+      }
+    ]
+  },
+  {
+    "id": "sun_yat_sen_memorial_hall",
+    "name": "中山纪念堂",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "越秀区东风中路299号",
+      "transport": "纪念堂站（2号线）"
+    },
+    "historical_significance": "广州作为国民革命中心的象征，见证了孙中山“护法运动”的艰难探索以及他在广东建立革命基地的决心。",
+    "supporting_details": [
+      "原址为总统府，孙中山在此就任非常大总统，誓师北伐。",
+      "见证了陈炯明叛变等历史转折，促使孙中山最终决定“联俄联共”，改组国民党。"
+    ],
+    "connections": [
+      {
+        "target_id": "whampoa_military_academy",
+        "target_name": "黄埔军校",
+        "relation_type": "Causality",
+        "description": "文治受挫后的武功觉醒：孙中山在经历军阀排挤（如陈炯明叛变）后，深刻意识到“建立党军”的重要性，从而创办黄埔军校。"
+      },
+      {
+        "target_id": "cpc_third_congress_site",
+        "target_name": "中共三大会址",
+        "relation_type": "Context",
+        "description": "同一时空的政治共振：孙中山在寻找盟友，而中共三大确立了“国共合作”方针，双方在广州一拍即合。"
+      }
+    ]
+  },
+  {
+    "id": "cpc_third_congress_site",
+    "name": "中共三大会址纪念馆",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "越秀区恤孤院路3号",
+      "transport": "东山口站（1/6号线）"
+    },
+    "historical_significance": "中国革命统一战线的源头，正式确定了共产党员以个人身份加入国民党的策略，开启了第一次国共合作的大时代。",
+    "supporting_details": [
+      "1923年召开，解决了国共合作的理论和实践难题，为后来的北伐战争奠定了政治基础。",
+      "毛泽东在此次会议上进入中央领导核心，开始深度参与国共合作的具体工作。"
+    ],
+    "connections": [
+      {
+        "target_id": "peasant_movement_institute",
+        "target_name": "农讲所",
+        "relation_type": "Outcome",
+        "description": "合作的成果：国共合作使得工农运动合法化，毛泽东得以利用国民党平台主办农讲所，培养农民运动骨干。"
+      }
+    ]
+  },
+  {
+    "id": "peasant_movement_institute",
+    "name": "毛泽东同志主办农民运动讲习所旧址",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "越秀区中山四路42号",
+      "transport": "农讲所站（1号线）"
+    },
+    "historical_significance": "中国农民运动的“摇篮”，毛泽东在此探索了“农村包围城市”的早期理论，培养了大批播火者。",
+    "supporting_details": [
+      "1926年举办第六届，毛泽东任所长，周恩来、萧楚女等任教，学员毕业后奔赴全国发动农民。",
+      "选址于番禺学宫（孔庙），是“马克思主义中国化”在物理空间上的有趣隐喻（红色的学堂）。"
+    ],
+    "connections": [
+      {
+        "target_id": "whampoa_military_academy",
+        "target_name": "黄埔军校",
+        "relation_type": "Parallel",
+        "description": "一文一武，互为犄角：黄埔军校培养军事干部，农讲所培养农运干部，共同构成了大革命时期的骨干力量。"
+      }
+    ]
+  },
+  {
+    "id": "whampoa_military_academy",
+    "name": "黄埔军校旧址纪念馆",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "黄埔区长洲岛",
+      "transport": "鱼珠站转轮渡"
+    },
+    "historical_significance": "中国将帅的摇篮，国共两党合作创办的军事政治学校，彻底改变了中国旧军队“只知有军阀，不知有国家”的性质。",
+    "supporting_details": [
+      "1924年在苏联和中共支持下创办，门口对联“升官发财请往他处，贪生怕死勿入斯门”震烁古今。",
+      "走出了周恩来、叶剑英、聂荣臻等中共将领，以及杜聿明、陈诚等国民党将领，影响了整个半个世纪的中国战局。"
+    ],
+    "connections": [
+      {
+        "target_id": "guangzhou_uprising_memorial",
+        "target_name": "广州起义纪念馆",
+        "relation_type": "Conflict",
+        "description": "同窗操戈的悲剧：国共分裂后，昔日的黄埔师生在广州起义中分属敌对阵营，进行了惨烈的巷战。"
+      }
+    ]
+  },
+  {
+    "id": "guangzhou_uprising_memorial",
+    "name": "广州起义纪念馆（广州公社旧址）",
+    "theme": "Red Tourism",
+    "location": {
+      "address": "越秀区起义路200号之一",
+      "transport": "公园前站（1/2号线）"
+    },
+    "historical_significance": "建立了中国第一个城市苏维埃政权——“广州公社”，是中共独立领导武装斗争、夺取大城市政权的英勇尝试。",
+    "supporting_details": [
+      "1927年12月11日爆发，张太雷、叶挺、叶剑英领导，虽然仅存在三天，但被誉为“东方的巴黎公社”。",
+      "起义军佩戴红领带作为标志，这一鲜明的红色符号至今仍是广州红色文化的代表。"
+    ],
+    "connections": [
+      {
+        "target_id": "cpc_third_congress_site",
+        "target_name": "中共三大会址",
+        "relation_type": "Cycle",
+        "description": "历史的闭环：从三大的“牵手”（合作）到广州起义的“决裂”（对抗），广州见证了大革命从兴起到失败的完整周期。"
+      }
+    ]
+  }
+]
