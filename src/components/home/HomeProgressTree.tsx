@@ -151,6 +151,55 @@ export function HomeProgressTree() {
                             values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0"
                         />
                     </filter>
+
+                    {/* ── 中心古铜镜/金印 专用滤镜与渐变 ── */}
+                    <radialGradient id="seal-body-gradient" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stopColor="#C9A84C" stopOpacity="1" />
+                        <stop offset="38%" stopColor="#8B6914" stopOpacity="1" />
+                        <stop offset="68%" stopColor="#6B4F0A" stopOpacity="1" />
+                        <stop offset="100%" stopColor="#3A2A06" stopOpacity="1" />
+                    </radialGradient>
+
+                    <radialGradient id="seal-inner-glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#FFD700" stopOpacity="0.9" />
+                        <stop offset="40%" stopColor="#D4AF37" stopOpacity="0.4" />
+                        <stop offset="100%" stopColor="#8B6914" stopOpacity="0" />
+                    </radialGradient>
+
+                    <radialGradient id="seal-rim-highlight" cx="35%" cy="30%" r="65%">
+                        <stop offset="0%" stopColor="#F5E6A3" stopOpacity="0.6" />
+                        <stop offset="50%" stopColor="#C9A84C" stopOpacity="0.15" />
+                        <stop offset="100%" stopColor="#3A2A06" stopOpacity="0" />
+                    </radialGradient>
+
+                    <filter id="seal-patina" x="-20%" y="-20%" width="140%" height="140%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" seed="8" result="noise" />
+                        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+                        <feBlend mode="overlay" in="SourceGraphic" in2="grayNoise" result="patina" />
+                        <feComposite in="patina" in2="SourceGraphic" operator="in" />
+                    </filter>
+
+                    <filter id="seal-text-glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
+                        <feColorMatrix type="matrix" values="1 0.8 0 0 0  0.7 0.5 0 0 0  0 0 0 0 0  0 0 0 1.2 0" in="blur1" result="gold" />
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur2" />
+                        <feMerge>
+                            <feMergeNode in="gold" />
+                            <feMergeNode in="blur2" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <filter id="seal-outer-glow" x="-80%" y="-80%" width="260%" height="260%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="glow" />
+                        <feColorMatrix type="matrix" values="1 0.85 0 0 0.1  0.75 0.55 0 0 0  0.1 0.05 0 0 0  0 0 0 0.7 0" in="glow" />
+                    </filter>
+
+                    <filter id="seal-noise-texture" x="0%" y="0%" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="3" seed="42" result="fine" />
+                        <feColorMatrix type="saturate" values="0" in="fine" result="grayFine" />
+                        <feBlend mode="soft-light" in="SourceGraphic" in2="grayFine" />
+                    </filter>
                     {branchConfigs.map((branch) => {
                         const branchMaskId = `branch-mask-${branch.id.replace(/\s/g, '').toLowerCase()}`;
                         return (
@@ -322,16 +371,132 @@ export function HomeProgressTree() {
                     );
                 })}
 
-                <motion.circle
-                    cx="682"
-                    cy="384"
-                    r="44"
-                    fill="#F5D46A"
-                    animate={{ scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
-                    transition={{ duration: 2.4, repeat: Infinity }}
-                    style={{ filter: 'drop-shadow(0 0 26px rgba(245, 212, 106, 0.6))' }}
-                />
-                <circle cx="682" cy="384" r="82" fill="none" stroke="rgba(245, 212, 106, 0.3)" strokeWidth="1.5" />
+                {/* ════════ 中心古铜镜 / 金印 ════════ */}
+                <g transform="translate(682, 384)">
+                    {/* 最外层：若隐若现的光晕 */}
+                    <motion.circle
+                        r="88"
+                        fill="none"
+                        stroke="url(#seal-inner-glow)"
+                        strokeWidth="1.2"
+                        opacity={0.35}
+                        animate={{ scale: [1, 1.06, 1], opacity: [0.3, 0.45, 0.3] }}
+                        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+
+                    {/* 云雷纹环（回形纹） — 四段旋转的纹路 */}
+                    <motion.g
+                        animate={{ rotate: [0, 360] }}
+                        transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
+                        opacity={0.28}
+                    >
+                        {[0, 90, 180, 270].map((angle) => (
+                            <g key={`cloud-${angle}`} transform={`rotate(${angle})`}>
+                                <path
+                                    d="M0,-72 L8,-72 L8,-64 L-4,-64 L-4,-56 L12,-56 L12,-72 L16,-72 L16,-52 L-8,-52 L-8,-68 L0,-68 Z"
+                                    fill="#C9A84C"
+                                    opacity="0.6"
+                                />
+                                <path
+                                    d="M24,-72 L28,-72 L28,-58 L20,-58 L20,-66 L24,-66 Z"
+                                    fill="#8B6914"
+                                    opacity="0.5"
+                                />
+                                <path
+                                    d="M34,-70 L42,-70 L42,-62 L38,-62 L38,-66 L34,-66 Z"
+                                    fill="#C9A84C"
+                                    opacity="0.45"
+                                />
+                            </g>
+                        ))}
+                    </motion.g>
+
+                    {/* 第二环：回形纹静态装饰 */}
+                    <motion.g
+                        animate={{ rotate: [0, -360] }}
+                        transition={{ duration: 180, repeat: Infinity, ease: 'linear' }}
+                        opacity={0.18}
+                    >
+                        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                            <rect
+                                key={`hui-${angle}`}
+                                transform={`rotate(${angle})`}
+                                x="-2"
+                                y="-80"
+                                width="4"
+                                height="8"
+                                rx="1"
+                                fill="#D4AF37"
+                            />
+                        ))}
+                    </motion.g>
+
+                    {/* 外圈凸缘 — 青铜镜边缘 */}
+                    <circle r="62" fill="none" stroke="#6B4F0A" strokeWidth="4" opacity="0.7" />
+                    <circle r="60" fill="none" stroke="#C9A84C" strokeWidth="1" opacity="0.4" />
+                    <circle r="65" fill="none" stroke="#3A2A06" strokeWidth="2" opacity="0.5" />
+
+                    {/* 镜体底盘 — 带斑驳肌理的磨砂金 */}
+                    <circle r="56" fill="url(#seal-body-gradient)" filter="url(#seal-patina)" />
+
+                    {/* 镜面内高光 — 模拟立体弧面 */}
+                    <circle r="56" fill="url(#seal-rim-highlight)" opacity="0.5" />
+
+                    {/* 细密噪点质感层 */}
+                    <circle r="56" fill="url(#seal-body-gradient)" filter="url(#seal-noise-texture)" opacity="0.3" />
+
+                    {/* 内圈凹槽 */}
+                    <circle r="42" fill="none" stroke="#3A2A06" strokeWidth="2.5" opacity="0.6" />
+                    <circle r="40" fill="none" stroke="#8B6914" strokeWidth="0.8" opacity="0.4" />
+
+                    {/* 内底：深色凹陷区域 */}
+                    <circle r="38" fill="#2A1F06" opacity="0.5" />
+
+                    {/* ── "穗"字 ── 篆书风格，笔画缝隙透光 */}
+                    <g filter="url(#seal-text-glow)">
+                        <text
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fontSize="46"
+                            fontFamily="'Noto Serif SC', 'KaiTi', 'STKaiti', 'SimSun', serif"
+                            fontWeight="900"
+                            fill="#FFD700"
+                            opacity="0.95"
+                            style={{ letterSpacing: '0' }}
+                        >
+                            穗
+                        </text>
+                    </g>
+
+                    {/* 字面上方的磨砂遮罩——让金字不那么"数字感" */}
+                    <circle
+                        r="38"
+                        fill="url(#seal-body-gradient)"
+                        opacity="0.12"
+                        style={{ mixBlendMode: 'overlay' }}
+                    />
+
+                    {/* 笔画透光效果 — 从中心散射 */}
+                    <motion.circle
+                        r="34"
+                        fill="url(#seal-inner-glow)"
+                        opacity={0.35}
+                        animate={{ opacity: [0.25, 0.45, 0.25], scale: [0.97, 1.03, 0.97] }}
+                        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                        style={{ mixBlendMode: 'screen' }}
+                    />
+
+                    {/* 最外层大光晕 */}
+                    <motion.circle
+                        r="72"
+                        fill="none"
+                        filter="url(#seal-outer-glow)"
+                        stroke="#FFD700"
+                        strokeWidth="2"
+                        animate={{ opacity: [0.15, 0.3, 0.15] }}
+                        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                </g>
             </svg>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 relative z-20 bg-gradient-to-b from-transparent to-black/30">
