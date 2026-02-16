@@ -158,7 +158,8 @@ export const ThemeGateway: React.FC = () => {
                     transition={{ delay: 0.7, duration: 0.8 }}
                     className="text-center text-stone-500 tracking-wider mb-20"
                 >
-                    四条历史支脉从无色起笔，每见证一处景点，对应分支便恢复其总脉络的 1/N 光泽。
+                    四脉尘封，待君唤醒。
+                    每历一处见证，便重燃一寸流光。
                 </motion.p>
 
                 {/* ─── 设计理念 ─── */}
