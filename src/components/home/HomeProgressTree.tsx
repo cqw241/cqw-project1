@@ -76,6 +76,37 @@ const branchConfigs: BranchConfig[] = [
     },
 ];
 
+const themeCardFlavors: Record<Theme, { emblem: string; tagline: string }> = {
+    'Red Tourism': { emblem: '炬', tagline: '革命记忆脉冲' },
+    'Innovation': { emblem: '芯', tagline: '未来引擎跃迁' },
+    'Maritime Silk Road': { emblem: '航', tagline: '海丝潮汐回响' },
+    'Lingnan Culture': { emblem: '韵', tagline: '岭南风物织影' },
+};
+
+function hexToRgba(hex: string, alpha: number): string {
+    const normalized = hex.replace('#', '');
+    if (normalized.length !== 6) {
+        return `rgba(255,255,255,${alpha})`;
+    }
+    const red = Number.parseInt(normalized.slice(0, 2), 16);
+    const green = Number.parseInt(normalized.slice(2, 4), 16);
+    const blue = Number.parseInt(normalized.slice(4, 6), 16);
+    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+}
+
+function getThemeTexture(theme: Theme, accent: string, aux: string): string {
+    if (theme === 'Red Tourism') {
+        return `repeating-linear-gradient(45deg, ${hexToRgba(accent, 0.1)} 0 2px, transparent 2px 14px)`;
+    }
+    if (theme === 'Innovation') {
+        return `linear-gradient(90deg, ${hexToRgba(aux, 0.14)} 1px, transparent 1px), linear-gradient(0deg, ${hexToRgba(accent, 0.14)} 1px, transparent 1px)`;
+    }
+    if (theme === 'Maritime Silk Road') {
+        return `radial-gradient(circle at 14% 24%, ${hexToRgba(aux, 0.25)} 0 3px, transparent 4px), repeating-linear-gradient(170deg, ${hexToRgba(accent, 0.09)} 0 8px, transparent 8px 22px)`;
+    }
+    return `radial-gradient(circle at 86% 18%, ${hexToRgba(accent, 0.2)} 0 3px, transparent 4px), repeating-linear-gradient(120deg, ${hexToRgba(aux, 0.11)} 0 2px, transparent 2px 14px)`;
+}
+
 function getThemeProgress(theme: Theme, witnessedIds: Set<string>) {
     const themeAttractions = attractionsData.filter((item) => item.theme === theme);
     const witnessedCount = themeAttractions.filter((item) => witnessedIds.has(item.id)).length;
@@ -307,21 +338,56 @@ export function HomeProgressTree() {
                     const visual = getThemeVisual(branch.id);
                     const progressInfo = progressByTheme[branch.id];
                     const percent = Math.round(progressInfo.progress * 100);
+                    const flavor = themeCardFlavors[branch.id];
+                    const textureLayer = getThemeTexture(branch.id, visual.accent, visual.aux);
+                    const cardBackground = `linear-gradient(132deg, ${hexToRgba(visual.atmosphere, 0.92)} 0%, rgba(10,10,10,0.9) 72%), ${textureLayer}`;
 
                     return (
                         <Link
                             key={branch.id}
                             href={`/theme/${encodeURIComponent(branch.id)}`}
-                            className="group border border-stone-700/50 p-4 transition-colors hover:border-stone-500/70"
-                            style={{ background: `linear-gradient(135deg, ${visual.atmosphere}55 0%, rgba(12,12,12,0.85) 70%)` }}
+                            className="group relative overflow-hidden border p-4 transition-all duration-300"
+                            style={{
+                                borderColor: hexToRgba(visual.accent, 0.42),
+                                background: cardBackground,
+                                backgroundSize: branch.id === 'Innovation' ? '16px 16px, 16px 16px' : 'auto',
+                                boxShadow: `inset 0 0 0 1px ${hexToRgba(visual.aux, 0.15)}, 0 0 18px ${hexToRgba(visual.accent, 0.18)}`,
+                            }}
                         >
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-sm tracking-widest text-stone-300">{metadata.displayName}</span>
+                            <span
+                                className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                style={{
+                                    background: `linear-gradient(110deg, transparent 0%, ${hexToRgba(visual.accent, 0.1)} 38%, transparent 74%)`,
+                                }}
+                            />
+
+                            <span
+                                className="absolute left-0 top-0 h-0.5 w-full"
+                                style={{ background: `linear-gradient(90deg, ${visual.accent} 0%, ${visual.aux} 100%)` }}
+                            />
+
+                            <div className="relative z-10 flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-3">
+                                    <span
+                                        className="inline-flex items-center justify-center w-8 h-8 text-sm font-serif"
+                                        style={{
+                                            color: visual.accent,
+                                            border: `1px solid ${hexToRgba(visual.aux, 0.38)}`,
+                                            background: `radial-gradient(circle at 30% 30%, ${hexToRgba(visual.accent, 0.2)} 0%, ${hexToRgba(visual.atmosphere, 0.65)} 74%)`,
+                                        }}
+                                    >
+                                        {flavor.emblem}
+                                    </span>
+                                    <span className="text-sm tracking-[0.18em]" style={{ color: hexToRgba(visual.aux, 0.95) }}>
+                                        {metadata.displayName}
+                                    </span>
+                                </div>
                                 <span className="text-xs font-medium" style={{ color: visual.accent }}>
                                     {progressInfo.witnessedCount}/{progressInfo.totalCount}
                                 </span>
                             </div>
-                            <div className="h-2 bg-stone-700/60 overflow-hidden">
+
+                            <div className="relative z-10 h-2 overflow-hidden" style={{ background: hexToRgba(visual.aux, 0.2) }}>
                                 <motion.div
                                     className="h-full"
                                     style={{ background: `linear-gradient(to right, ${visual.accent}, ${visual.aux})` }}
@@ -330,7 +396,11 @@ export function HomeProgressTree() {
                                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                                 />
                             </div>
-                            <div className="mt-2 text-xs text-stone-400">已点亮 {percent}%</div>
+
+                            <div className="relative z-10 mt-2 flex items-center justify-between text-xs">
+                                <span style={{ color: hexToRgba(visual.aux, 0.8) }}>{flavor.tagline}</span>
+                                <span style={{ color: hexToRgba(visual.aux, 0.72) }}>已点亮 {percent}%</span>
+                            </div>
                         </Link>
                     );
                 })}
