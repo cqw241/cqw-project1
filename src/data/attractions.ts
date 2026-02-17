@@ -327,7 +327,14 @@ export const attractionsData: Attraction[] = [
             '因园内种植十种香花而得名，是晚清广东著名的写生与授徒场所。',
             '培养了高剑父、陈树人等岭南画派创始人，直接影响了中国近代美术革命的方向。',
         ],
-        connections: [],
+        connections: [
+            {
+                target_id: 'cantonese_opera_museum',
+                target_name: '粤剧艺术博物馆',
+                relation_type: 'Parallel',
+                description: '艺术形式的双璧：十香园通过绘画艺术革新岭南画坛，粤剧艺术博物馆则守护着岭南戏曲的传统精髓，二者共同构建了岭南文化的艺术生态。',
+            },
+        ],
     },
     {
         id: 'cantonese_opera_museum',
