@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { getAttractionById, themeMetadata } from '@/data/attractions';
+import { getAttractionById, themeMetadata, themeToSlug } from '@/data/attractions';
 import { getThemeVisual } from '@/config/themeVisuals';
 import {
     AttractionHeader,
@@ -93,7 +93,7 @@ export default function AttractionDetailClient({ attractionId }: Props) {
                 className="fixed top-6 left-6 z-50"
             >
                 <Link
-                    href={`/theme/${encodeURIComponent(attraction.theme)}`}
+                    href={`/theme/${themeToSlug(attraction.theme)}`}
                     className="inline-flex items-center gap-3 px-5 py-3 text-sm font-medium group transition-all"
                     style={{
                         background: `linear-gradient(135deg, ${visual.atmosphere}f0 0%, ${visual.atmosphere}cc 100%)`,

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { getAttractionsByTheme, themeMetadata } from '@/data/attractions';
+import { getAttractionsByTheme, themeMetadata, slugToTheme } from '@/data/attractions';
 import { HorizontalTimeFlow } from '@/components/theme/HorizontalTimeFlow';
 
 interface Props {
@@ -9,9 +9,10 @@ interface Props {
 }
 
 export default function ThemePageClient({ themeId }: Props) {
-    const decodedThemeId = decodeURIComponent(themeId);
-    const theme = Object.keys(themeMetadata).find((key) => key === decodedThemeId);
-    const attractions = getAttractionsByTheme(decodedThemeId);
+    // themeId 是 URL slug，需还原为原始主题 ID
+    const resolvedThemeId = slugToTheme(themeId) ?? themeId;
+    const theme = Object.keys(themeMetadata).find((key) => key === resolvedThemeId);
+    const attractions = getAttractionsByTheme(resolvedThemeId);
 
     if (!theme || attractions.length === 0) {
         return (
@@ -29,7 +30,7 @@ export default function ThemePageClient({ themeId }: Props) {
     return (
         <HorizontalTimeFlow
             attractions={attractions}
-            theme={decodedThemeId as any}
+            theme={resolvedThemeId as any}
         />
     );
 }

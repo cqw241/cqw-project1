@@ -1,12 +1,11 @@
-import { themeMetadata } from '@/data/attractions';
+import { themeMetadata, themeToSlug } from '@/data/attractions';
 import ThemePageClient from './ThemePageClient';
 
-// 告知 Next.js 静态导出时需要预渲染的所有主题路由
-// 不对 themeId 编码，让 Next.js 用原始字符串建目录
-// ESA 等静态托管服务会 URL-decode 请求路径后再匹配文件，保持一致
+// 用 URL 安全的 slug 作为路由参数，避免空格在不同静态托管平台的编/解码差异
+// 例: 'Maritime Silk Road' → 'maritime-silk-road'
 export async function generateStaticParams() {
     return Object.keys(themeMetadata).map((themeId) => ({
-        themeId,
+        themeId: themeToSlug(themeId),
     }));
 }
 

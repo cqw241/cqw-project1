@@ -3,7 +3,7 @@
 import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { attractionsData, themeMetadata } from '@/data/attractions';
+import { attractionsData, themeMetadata, themeToSlug } from '@/data/attractions';
 import { Theme } from '@/types';
 import { useHistory } from '@/context/HistoryContext';
 import { getThemeVisual } from '@/config/themeVisuals';
@@ -495,7 +495,7 @@ export function HomeProgressTree() {
                     return (
                         <Link
                             key={branch.id}
-                            href={`/theme/${encodeURIComponent(branch.id)}`}
+                            href={`/theme/${themeToSlug(branch.id)}`}
                             className="group relative overflow-hidden border p-4 transition-all duration-300"
                             style={{
                                 borderColor: hexToRgba(visual.accent, 0.42),

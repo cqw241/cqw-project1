@@ -523,3 +523,13 @@ export const getConnectedAttraction = (
 ): Attraction | undefined => {
     return attractionsData.find((attr) => attr.id === targetId);
 };
+
+// 将主题 ID 转为 URL 安全的 slug（空格→短横线，全小写）
+// 例: 'Maritime Silk Road' → 'maritime-silk-road'
+export const themeToSlug = (themeId: string): string =>
+    themeId.toLowerCase().replace(/\s+/g, '-');
+
+// 将 slug 还原为主题 ID
+// 例: 'maritime-silk-road' → 'Maritime Silk Road'
+export const slugToTheme = (slug: string): string | undefined =>
+    Object.keys(themeMetadata).find((key) => themeToSlug(key) === slug);
