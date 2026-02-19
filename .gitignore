@@ -2,6 +2,7 @@ node_modules/
 .next/
 dist/
 build/
+/out
 *.log
 .DS_Store
 .env

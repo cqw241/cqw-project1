@@ -8,8 +8,10 @@
         "dev:clean": "rm -rf .next && next dev",
         "dev:clean:force": "pkill -f \"[n]ext dev\" || true && rm -rf .next && next dev",
         "build": "next build",
+        "build:clean": "rm -rf .next out && next build",
         "start": "next start",
-        "lint": "next lint"
+        "lint": "next lint",
+        "deploy:preview": "npm run build && echo '\n✅ 构建完成，静态文件已输出到 out/ 目录，可上传至 ESA Pages'"
     },
     "dependencies": {
         "autoprefixer": "^10.4.16",
