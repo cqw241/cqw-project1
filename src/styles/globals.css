@@ -89,6 +89,60 @@ h3 {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
+/* ===== 核心价值定性 ===== */
+.core-value-text {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 历史地位徽章卡片 ===== */
+.status-badge-card {
+    @apply p-4 relative;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+}
+
+.status-badge-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, var(--badge-accent, rgba(212,175,55,0.05)) 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.status-badge-card:hover::before {
+    opacity: 0.1;
+}
+
+.status-badge-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.status-badge-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-family: var(--serif);
+    border: 2px solid;
+    letter-spacing: 0;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
 /* ===== 证据卡片 ===== */
 .evidence-card {
     @apply py-6 px-8 relative;

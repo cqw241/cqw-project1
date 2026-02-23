@@ -23,9 +23,9 @@ export const HorizontalTimeFlow: React.FC<HorizontalTimeFlowProps> = ({ attracti
     const containerRef = useRef<HTMLDivElement>(null);
     const [scrollProgress, setScrollProgress] = useState(0);
 
-    // Sort by connections like original
+    // Sort by timeline_order (historical chronology) instead of connections count
     const sortedAttractions = useMemo(() => {
-        return [...attractions].sort((a, b) => b.connections.length - a.connections.length);
+        return [...attractions].sort((a, b) => (a.timeline_order ?? 999) - (b.timeline_order ?? 999));
     }, [attractions]);
 
     const witnessedInTheme = useMemo(() => {
@@ -234,15 +234,42 @@ export const HorizontalTimeFlow: React.FC<HorizontalTimeFlowProps> = ({ attracti
                     {sortedAttractions.map((attraction, index) => {
                         const visited = isWitnessed(attraction.id);
                         const isEven = index % 2 === 0;
+                        // Find the relation type connecting this node to the next
+                        const nextAttraction = sortedAttractions[index + 1];
+                        const connectionToNext = nextAttraction
+                            ? attraction.connections.find(c => c.target_id === nextAttraction.id)
+                            : undefined;
+
+                        const relationLabels: Record<string, string> = {
+                            Evolution: '演变', Context: '背景', Contrast: '对比',
+                            Dialogue: '对话', Causality: '因果', Parallel: '并行',
+                            Outcome: '成果', Proximity: '邻近', Similarity: '相似',
+                            Redemption: '救赎', Transformation: '转折', Echo: '呼应',
+                            DeepDive: '深度', Expansion: '延伸', Cycle: '闭环',
+                            Conflict: '冲突', Tribute: '致敬',
+                        };
 
                         return (
                             <React.Fragment key={attraction.id}>
-                                {/* 连接线段 (在两个节点之间) */}
+                                {/* 连接线段 (在两个节点之间) - 附带 RelationType 文字 */}
                                 {index > 0 && (
-                                    <div className="flex-shrink-0 flex items-center" style={{ width: '80px' }}>
-                                        <svg width="80" height="40" viewBox="0 0 80 40" className="overflow-visible">
+                                    <div className="flex-shrink-0 flex flex-col items-center justify-center relative" style={{ width: '100px' }}>
+                                        {/* 获取上一个节点到当前节点的关系 */}
+                                        {(() => {
+                                            const prevAttraction = sortedAttractions[index - 1];
+                                            const prevConnection = prevAttraction?.connections.find(c => c.target_id === attraction.id);
+                                            return prevConnection && (
+                                                <span
+                                                    className="text-[10px] tracking-widest font-bold mb-1 whitespace-nowrap"
+                                                    style={{ color: `${visual.accent}70` }}
+                                                >
+                                                    {relationLabels[prevConnection.relation_type] || prevConnection.relation_type}
+                                                </span>
+                                            );
+                                        })()}
+                                        <svg width="100" height="40" viewBox="0 0 100 40" className="overflow-visible">
                                             <line
-                                                x1="0" y1="20" x2="80" y2="20"
+                                                x1="0" y1="20" x2="100" y2="20"
                                                 stroke={visual.accent}
                                                 strokeWidth="2"
                                                 strokeDasharray="6 4"
@@ -250,7 +277,7 @@ export const HorizontalTimeFlow: React.FC<HorizontalTimeFlowProps> = ({ attracti
                                             />
                                             {/* 流动光点 */}
                                             <circle r="3" fill={visual.accent} opacity="0.8">
-                                                <animateMotion dur="2s" repeatCount="indefinite" path="M0,20 L80,20" />
+                                                <animateMotion dur="2s" repeatCount="indefinite" path="M0,20 L100,20" />
                                             </circle>
                                         </svg>
                                     </div>
@@ -332,8 +359,18 @@ export const HorizontalTimeFlow: React.FC<HorizontalTimeFlowProps> = ({ attracti
                                                     }}
                                                 />
 
+                                                {/* core_value: 一句话精髓 */}
+                                                {attraction.core_value && (
+                                                    <p
+                                                        className="text-sm font-bold leading-relaxed mb-3"
+                                                        style={{ color: `${visual.accent}cc` }}
+                                                    >
+                                                        「{attraction.core_value}」
+                                                    </p>
+                                                )}
+
                                                 <p
-                                                    className="text-sm leading-relaxed mb-4 line-clamp-3"
+                                                    className="text-sm leading-relaxed mb-4 line-clamp-2"
                                                     style={{ color: 'rgba(245,240,230,0.55)' }}
                                                 >
                                                     {attraction.historical_significance}

@@ -17,12 +17,22 @@ interface AttractionHeaderProps {
     attraction: Attraction;
 }
 
+// 历史地位维度标签
+const statusDimensionLabels: Record<string, { label: string; icon: string }> = {
+    guangzhou: { label: '广州史', icon: '粤' },
+    china: { label: '中国史', icon: '华' },
+    world: { label: '世界史', icon: '球' },
+};
+
 export const AttractionHeader: React.FC<AttractionHeaderProps> = ({
     attraction,
 }) => {
     const metadata = themeMetadata[attraction.theme];
     const visual = getThemeVisual(attraction.theme);
     const heroImage = heroImages[attraction.id];
+    const statusEntries = attraction.historical_status
+        ? Object.entries(attraction.historical_status).filter(([, v]) => v)
+        : [];
 
     return (
         <motion.header
@@ -95,7 +105,7 @@ export const AttractionHeader: React.FC<AttractionHeaderProps> = ({
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5, duration: 0.8 }}
-                    className="hero-title mb-10"
+                    className="hero-title mb-6"
                     style={{
                         background: `linear-gradient(180deg, ${visual.accent} 0%, ${visual.aux} 50%, ${visual.accent} 100%)`,
                         WebkitBackgroundClip: 'text',
@@ -106,10 +116,72 @@ export const AttractionHeader: React.FC<AttractionHeaderProps> = ({
                     {attraction.name}
                 </motion.h1>
 
+                {/* NEW: core_value — 一句话回答"为什么不可替代" */}
+                {attraction.core_value && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6, duration: 0.7 }}
+                        className="mb-10"
+                    >
+                        <p className="core-value-text" style={{ color: visual.accent }}>
+                            「{attraction.core_value}」
+                        </p>
+                    </motion.div>
+                )}
+
+                {/* NEW: historical_status — 广州/中国/世界 三维地位徽章 */}
+                {statusEntries.length > 0 && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.75, duration: 0.7 }}
+                        className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12 max-w-4xl"
+                    >
+                        {statusEntries.map(([key, value], idx) => {
+                            const dim = statusDimensionLabels[key] || { label: key, icon: '●' };
+                            return (
+                                <motion.div
+                                    key={key}
+                                    initial={{ opacity: 0, y: 15 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.85 + idx * 0.12, duration: 0.5 }}
+                                    className="status-badge-card group"
+                                    style={{
+                                        background: `linear-gradient(135deg, ${visual.atmosphere}f0 0%, rgba(0,0,0,0.6) 100%)`,
+                                        border: `1px solid ${visual.accent}30`,
+                                        ['--badge-accent' as string]: visual.accent,
+                                    }}
+                                >
+                                    <div className="flex items-start gap-3">
+                                        <div
+                                            className="status-badge-icon flex-shrink-0"
+                                            style={{
+                                                borderColor: `${visual.accent}60`,
+                                                color: visual.accent,
+                                            }}
+                                        >
+                                            {dim.icon}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <span className="block text-xs font-bold tracking-widest mb-1.5 uppercase" style={{ color: `${visual.accent}90` }}>
+                                                {dim.label}
+                                            </span>
+                                            <p className="text-sm leading-relaxed" style={{ color: 'rgba(245,240,230,0.75)' }}>
+                                                {value}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </motion.div>
+                )}
+
                 <motion.div
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.7, duration: 0.8 }}
+                    transition={{ delay: 1, duration: 0.8 }}
                     className="relative max-w-3xl"
                 >
                     <div className="absolute -left-6 top-0 bottom-0 w-1"
@@ -126,7 +198,7 @@ export const AttractionHeader: React.FC<AttractionHeaderProps> = ({
                 <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ delay: 1, duration: 1 }}
+                    transition={{ delay: 1.2, duration: 1 }}
                     className="ornate-divider mt-16 origin-center"
                 />
             </div>
@@ -360,6 +432,124 @@ interface ConnectionsNetworkProps {
     attraction: Attraction;
 }
 
+// NEW: 最强关联的"下一站"专属大卡片
+const PrimaryConnectionCard: React.FC<{
+    connection: {
+        target_id: string;
+        target_name: string;
+        relation_type: RelationType;
+        description: string;
+        is_primary_next?: boolean;
+    };
+    fromAttraction: Attraction;
+}> = ({ connection, fromAttraction }) => {
+    const targetAttr = getConnectedAttraction(connection.target_id);
+    const visual = getThemeVisual(fromAttraction.theme);
+
+    return (
+        <Link href={`/attraction/${connection.target_id}`}>
+            <motion.article
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6 }}
+                className="cursor-pointer group relative"
+            >
+                <div
+                    className="relative p-10 overflow-hidden"
+                    style={{
+                        background: `linear-gradient(135deg, ${visual.atmosphere}f0 0%, ${visual.atmosphere}99 100%)`,
+                        border: `2px solid ${visual.accent}40`,
+                        boxShadow: `0 0 40px ${visual.glowRgba}, inset 0 1px 0 ${visual.accent}20`,
+                        transition: 'all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
+                >
+                    {/* 发光边缘 Hover */}
+                    <div
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                        style={{
+                            boxShadow: `inset 0 0 60px ${visual.glowRgba}, 0 0 50px ${visual.glowRgba}`,
+                        }}
+                    />
+
+                    {/* 顶部发光线 */}
+                    <div
+                        className="absolute top-0 left-0 right-0 h-[2px]"
+                        style={{ background: `linear-gradient(90deg, transparent, ${visual.accent}, transparent)` }}
+                    />
+
+                    {/* 关系逻辑词 */}
+                    <div className="mb-6">
+                        <div className="flex items-center gap-4 mb-5">
+                            <span className="text-base font-serif font-bold" style={{ color: visual.accent }}>
+                                {fromAttraction.name}
+                            </span>
+                            <svg className="w-8 h-8 flex-shrink-0" style={{ color: visual.accent }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                            <span className="text-base font-serif font-bold" style={{ color: visual.accent }}>
+                                {connection.target_name}
+                            </span>
+                        </div>
+                        <RelationBadge type={connection.relation_type} color={visual.accent} />
+                    </div>
+
+                    {/* 连接描述 */}
+                    <p
+                        className="text-xl font-serif leading-relaxed mb-8"
+                        style={{ color: 'rgba(245,240,230,0.75)' }}
+                    >
+                        {connection.description}
+                    </p>
+
+                    {/* 底部：目标信息 + 交通信息 */}
+                    <div
+                        className="flex items-center justify-between pt-6 flex-wrap gap-4"
+                        style={{ borderTop: `1px solid ${visual.accent}25` }}
+                    >
+                        <div className="flex items-center gap-3">
+                            <h3
+                                className="text-2xl font-serif font-bold"
+                                style={{ color: visual.accent }}
+                            >
+                                {connection.target_name}
+                            </h3>
+                            {targetAttr && <ThemeBadge theme={targetAttr.theme} />}
+                        </div>
+
+                        <div className="flex items-center gap-5">
+                            {/* 交通提示 */}
+                            {targetAttr && (
+                                <span
+                                    className="flex items-center gap-2 text-sm"
+                                    style={{ color: `${visual.accent}80` }}
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    {targetAttr.location.transport}
+                                </span>
+                            )}
+
+                            <span
+                                className="flex items-center gap-2 text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                                style={{ color: visual.accent }}
+                            >
+                                <span className="tracking-wider">立即前往</span>
+                                <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </motion.article>
+        </Link>
+    );
+};
+
 export const ConnectionsNetwork: React.FC<ConnectionsNetworkProps> = ({
     attraction,
 }) => {
@@ -368,6 +558,8 @@ export const ConnectionsNetwork: React.FC<ConnectionsNetworkProps> = ({
     }
 
     const visual = getThemeVisual(attraction.theme);
+    const primaryConnection = attraction.connections.find(c => c.is_primary_next);
+    const otherConnections = attraction.connections.filter(c => !c.is_primary_next);
 
     return (
         <section
@@ -427,16 +619,47 @@ export const ConnectionsNetwork: React.FC<ConnectionsNetworkProps> = ({
                     </span>
                 </motion.div>
 
-                <div className="space-y-6">
-                    {attraction.connections.map((connection, index) => (
-                        <ConnectionCard
-                            key={connection.target_id}
-                            connection={connection}
+                {/* NEW: Primary "最强关联" 推荐卡片 - 突出显示 */}
+                {primaryConnection && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mb-8"
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <span
+                                className="inline-flex items-center px-3 py-1 text-xs font-bold tracking-widest"
+                                style={{
+                                    background: `${visual.accent}20`,
+                                    border: `1px solid ${visual.accent}60`,
+                                    color: visual.accent,
+                                    boxShadow: `0 0 20px ${visual.glowRgba}`,
+                                }}
+                            >
+                                ★ 最推荐的下一站
+                            </span>
+                        </div>
+                        <PrimaryConnectionCard
+                            connection={primaryConnection}
                             fromAttraction={attraction}
-                            index={index}
                         />
-                    ))}
-                </div>
+                    </motion.div>
+                )}
+
+                {/* 其他关联 */}
+                {otherConnections.length > 0 && (
+                    <div className="space-y-6">
+                        {otherConnections.map((connection, index) => (
+                            <ConnectionCard
+                                key={connection.target_id}
+                                connection={connection}
+                                fromAttraction={attraction}
+                                index={index}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </section>
     );
