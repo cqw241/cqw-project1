@@ -293,7 +293,7 @@ export function HomeProgressTree() {
                 </defs>
 
                 <motion.image
-                    href="/TreeImage.png"
+                    href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/TreeImage.png`}
                     x="0"
                     y="0"
                     width={CANVAS_WIDTH}
@@ -306,7 +306,7 @@ export function HomeProgressTree() {
                 />
 
                 <motion.image
-                    href="/TreeImage.png"
+                    href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/TreeImage.png`}
                     x="0"
                     y="0"
                     width={CANVAS_WIDTH}
@@ -329,7 +329,7 @@ export function HomeProgressTree() {
                     return (
                         <g key={branch.id}>
                             <image
-                                href="/TreeImage.png"
+                                href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/TreeImage.png`}
                                 x="0"
                                 y="0"
                                 width={CANVAS_WIDTH}

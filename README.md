@@ -145,3 +145,9 @@ Mapbox 服务在境外，国内网络可能无法访问。若需要稳定地图�
 ## License
 
 如仓库未单独声明 License，默认保留所有权利（All rights reserved）。如你希望开源发布，请补充相应的许可证文件。
+
+## GitHub Pages
+
+访问地址：https://cqw241.github.io/cqw-project1/
+
+推送到 `main` 后，GitHub Actions 自动构建并发布 `out/`。工作流通过 `NEXT_PUBLIC_BASE_PATH=/cqw-project1` 适配仓库路径；本地开发和其他根路径托管默认不设置此变量。
